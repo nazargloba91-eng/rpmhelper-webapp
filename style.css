@@ -1,0 +1,280 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1729 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.2);
+}
+
+.header h1 {
+    font-size: 28px;
+    color: #bb86fc;
+    text-shadow: 0 0 10px rgba(187, 134, 252, 0.5);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #03dac6;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.section {
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #bb86fc;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Кнопки выбора пола */
+.gender-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn-gender {
+    background: linear-gradient(135deg, rgba(187, 134, 252, 0.2), rgba(3, 218, 198, 0.2));
+    border: 2px solid rgba(187, 134, 252, 0.5);
+    border-radius: 15px;
+    padding: 20px;
+    color: #e0e0e0;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-gender:hover,
+.btn-gender:active {
+    background: linear-gradient(135deg, rgba(187, 134, 252, 0.4), rgba(3, 218, 198, 0.4));
+    border-color: #bb86fc;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(187, 134, 252, 0.4);
+}
+
+.btn-gender .icon {
+    font-size: 40px;
+}
+
+/* Категории */
+.categories {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-category {
+    background: linear-gradient(135deg, rgba(187, 134, 252, 0.2), rgba(3, 218, 198, 0.2));
+    border: 2px solid rgba(187, 134, 252, 0.5);
+    border-radius: 15px;
+    padding: 20px;
+    color: #e0e0e0;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-category:hover:not(.disabled),
+.btn-category:active:not(.disabled) {
+    background: linear-gradient(135deg, rgba(187, 134, 252, 0.4), rgba(3, 218, 198, 0.4));
+    border-color: #bb86fc;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(187, 134, 252, 0.4);
+}
+
+.btn-category.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-category .icon {
+    font-size: 30px;
+}
+
+/* Упражнения */
+.exercises {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-exercise {
+    background: linear-gradient(135deg, rgba(187, 134, 252, 0.2), rgba(3, 218, 198, 0.2));
+    border: 2px solid rgba(187, 134, 252, 0.5);
+    border-radius: 15px;
+    padding: 20px;
+    color: #e0e0e0;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-exercise:hover,
+.btn-exercise:active {
+    background: linear-gradient(135deg, rgba(187, 134, 252, 0.4), rgba(3, 218, 198, 0.4));
+    border-color: #bb86fc;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(187, 134, 252, 0.4);
+}
+
+.btn-exercise .icon {
+    font-size: 30px;
+}
+
+/* Ввод количества */
+.input-count {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(187, 134, 252, 0.5);
+    border-radius: 10px;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.input-count:focus {
+    outline: none;
+    border-color: #bb86fc;
+    box-shadow: 0 0 15px rgba(187, 134, 252, 0.3);
+}
+
+/* Кнопки действий */
+.btn-generate,
+.btn-copy,
+.btn-send {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #bb86fc, #03dac6);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.btn-generate:hover,
+.btn-copy:hover,
+.btn-send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(187, 134, 252, 0.5);
+}
+
+.btn-generate:active,
+.btn-copy:active,
+.btn-send:active {
+    transform: translateY(0);
+}
+
+.btn-back {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(187, 134, 252, 0.3);
+    border-radius: 10px;
+    color: #e0e0e0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-back:hover,
+.btn-back:active {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #bb86fc;
+}
+
+/* Результат */
+.result-box {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(187, 134, 252, 0.5);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    color: #e0e0e0;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Скроллбар */
+.result-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+.result-box::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.result-box::-webkit-scrollbar-thumb {
+    background: rgba(187, 134, 252, 0.5);
+    border-radius: 10px;
+}
+
+.result-box::-webkit-scrollbar-thumb:hover {
+    background: rgba(187, 134, 252, 0.7);
+}

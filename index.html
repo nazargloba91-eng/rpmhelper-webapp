@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RPM Helper</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>🌃 RPM HELPER</h1>
+            <p class="subtitle">Night City RP Bot</p>
+        </div>
+
+        <!-- Выбор пола -->
+        <div id="genderSection" class="section">
+            <h2>⚙️ Выбери пол персонажа</h2>
+            <div class="gender-buttons">
+                <button class="btn-gender" data-gender="male">
+                    <span class="icon">👨</span>
+                    <span>Мужской</span>
+                </button>
+                <button class="btn-gender" data-gender="female">
+                    <span class="icon">👩</span>
+                    <span>Женский</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Категории -->
+        <div id="categoriesSection" class="section hidden">
+            <h2>🎭 Выбери категорию</h2>
+            <div class="categories">
+                <button class="btn-category" data-category="exercises">
+                    <span class="icon">💪</span>
+                    <span>Упражнения</span>
+                </button>
+                <button class="btn-category disabled">
+                    <span class="icon">⏳</span>
+                    <span>Скоро...</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Упражнения -->
+        <div id="exercisesSection" class="section hidden">
+            <h2>💪 Выбери упражнение</h2>
+            <div class="exercises">
+                <button class="btn-exercise" data-exercise="pushups">
+                    <span class="icon">💪</span>
+                    <span>Отжимания</span>
+                </button>
+                <button class="btn-exercise" data-exercise="pullups">
+                    <span class="icon">🤸</span>
+                    <span>Подтягивания</span>
+                </button>
+                <button class="btn-exercise" data-exercise="squats">
+                    <span class="icon">🦵</span>
+                    <span>Приседания</span>
+                </button>
+            </div>
+            <button class="btn-back" id="backToCategories">◀️ Назад</button>
+        </div>
+
+        <!-- Ввод количества -->
+        <div id="countSection" class="section hidden">
+            <h2>🔢 Введи количество</h2>
+            <input type="number" id="countInput" class="input-count" placeholder="Например: 20" min="1">
+            <button class="btn-generate" id="generateBtn">✨ Создать RP</button>
+            <button class="btn-back" id="backToExercises">◀️ Назад</button>
+        </div>
+
+        <!-- Результат -->
+        <div id="resultSection" class="section hidden">
+            <h2>✅ RP Готова!</h2>
+            <div class="result-box" id="resultBox"></div>
+            <button class="btn-copy" id="copyBtn">📋 Копировать</button>
+            <button class="btn-send" id="sendBtn">📤 Отправить в чат</button>
+            <button class="btn-back" id="backToCount">◀️ Назад</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
